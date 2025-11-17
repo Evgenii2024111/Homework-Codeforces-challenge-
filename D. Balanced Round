@@ -1,0 +1,42 @@
+// https://codeforces.com/problemset/problem/1850/D
+
+import 'dart:io';
+
+void main() {
+  int t = int.parse(stdin.readLineSync()!);
+
+  for (int i = 0; i < t; i++) {
+    List<int> firstLine = stdin
+        .readLineSync()!
+        .split(' ')
+        .map(int.parse)
+        .toList();
+    int n = firstLine[0];
+    int k = firstLine[1];
+
+    List<int> problems = stdin
+        .readLineSync()!
+        .split(' ')
+        .map(int.parse)
+        .toList();
+
+    // Sort the problems by difficulty
+    problems.sort();
+
+    int maxLength = 1; //  Can keep 1 problem
+    int currentLength = 1;
+
+    for (int j = 1; j < n; j++) {
+      if (problems[j] - problems[j - 1] <= k) {
+        currentLength++;
+        if (currentLength > maxLength) {
+          maxLength = currentLength;
+        }
+      } else {
+        currentLength = 1; // Start a new sequence
+      }
+    }
+
+    print(n - maxLength);
+  }
+}
