@@ -1,0 +1,43 @@
+// https://codeforces.com/problemset/problem/1605/B
+
+import 'dart:io';
+
+void main() {
+  int t = int.parse(stdin.readLineSync()!);
+
+  for (int i = 0; i < t; i++) {
+    int n = int.parse(stdin.readLineSync()!);
+    String s = stdin.readLineSync()!;
+
+    // Check if sorted
+    String sorted =
+        '0' * s.split('').where((c) => c == '0').length +
+        '1' * s.split('').where((c) => c == '1').length;
+    if (s == sorted) {
+      print(0);
+      continue;
+    }
+
+    int zeroCount = s.split('').where((c) => c == '0').length;
+
+    List<int> indices = [];
+
+    for (int j = 0; j < zeroCount; j++) {
+      if (s[j] == '1') {
+        indices.add(j + 1);
+      }
+    }
+
+    for (int j = zeroCount; j < n; j++) {
+      if (s[j] == '0') {
+        indices.add(j + 1);
+      }
+    }
+
+    // Sort the indices
+    indices.sort();
+
+    print(1);
+    print('${indices.length} ${indices.join(' ')}');
+  }
+}
