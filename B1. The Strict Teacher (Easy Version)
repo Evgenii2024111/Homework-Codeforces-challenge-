@@ -1,0 +1,43 @@
+// https://codeforces.com/problemset/problem/2005/B1
+
+import 'dart:io';
+
+void main() {
+  String? input = stdin.readLineSync();
+  if (input == null) return;
+
+  int t = int.parse(input);
+
+  for (int i = 0; i < t; i++) {
+    // Read first line: n, m, q
+    String? line1 = stdin.readLineSync();
+    if (line1 == null) continue;
+    List<String> parts1 = line1.split(' ');
+    int n = int.parse(parts1[0]);
+    int m = int.parse(parts1[1]); // always 2
+    int q = int.parse(parts1[2]); // always 1
+
+    // Read teacher positions
+    String? line2 = stdin.readLineSync();
+    if (line2 == null) continue;
+    List<int> teachers = line2.split(' ').map(int.parse).toList();
+
+    // Read David's position
+    String? line3 = stdin.readLineSync();
+    if (line3 == null) continue;
+    List<int> davids = line3.split(' ').map(int.parse).toList();
+
+    int david = davids[0];
+
+    // Calculate minimum distance to any teacher
+    int minDistance = (david - teachers[0]).abs();
+    for (int j = 1; j < teachers.length; j++) {
+      int distance = (david - teachers[j]).abs();
+      if (distance < minDistance) {
+        minDistance = distance;
+      }
+    }
+
+    print(minDistance);
+  }
+}
